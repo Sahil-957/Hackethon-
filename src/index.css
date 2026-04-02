@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-slate-200 dark:border-slate-800;
+  }
+
+  body {
+    @apply font-body text-slate-900 antialiased transition-colors duration-300 dark:bg-surface-950 dark:text-slate-50;
+    background-image:
+      radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 26%),
+      radial-gradient(circle at 80% 0%, rgba(16, 185, 129, 0.18), transparent 22%),
+      linear-gradient(180deg, rgba(248, 250, 252, 1) 0%, rgba(239, 246, 255, 1) 100%);
+    min-height: 100vh;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at top left, rgba(16, 185, 129, 0.18), transparent 30%),
+      radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 24%),
+      linear-gradient(180deg, rgba(10, 15, 23, 0.98) 0%, rgba(16, 21, 32, 1) 100%);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-white/60 bg-white/75 shadow-panel backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
+  }
+
+  .metric-value {
+    @apply font-display text-3xl font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  @keyframes alertFlash {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.12);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(244, 63, 94, 0.02);
+    }
+  }
+
+  .animate-alert-flash {
+    animation: alertFlash 1.8s ease-in-out infinite;
+  }
+}
